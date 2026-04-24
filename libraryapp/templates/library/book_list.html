@@ -1,0 +1,21 @@
+<h1>Books</h1>
+
+<ul>
+    {% for book in books %}
+        <li>
+            {{ book.title }} — {{ book.author }}
+
+            {% if book.is_borrowed %}
+                <strong>(Borrowed)</strong>
+                <a href="{% url 'return_book' book.id %}">Return</a>
+            {% else %}
+                <strong>(Available)</strong>
+
+                <!-- NEW: Go to borrower selection page -->
+                <a href="{% url 'select_borrower' book.id %}">Checkout</a>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'home' %}">Back to Home</a>

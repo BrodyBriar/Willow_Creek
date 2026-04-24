@@ -1,0 +1,9 @@
+<h1>Borrowers</h1>
+
+<ul>
+    {% for borrower in borrowers %}
+        <li>{{ borrower.first_name }} {{ borrower.last_name }} — {{ borrower.email }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'home' %}">Back to Home</a>
