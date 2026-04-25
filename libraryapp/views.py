@@ -2,25 +2,25 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from .models import Book, Borrower, Loan
 
-# HOME PAGE
+# Home Page
 def home(request):
     return render(request, "library/home.html")
 
 
-# BOOK LIST
+# Book List
 def book_list(request):
     books = Book.objects.all()
     return render(request, "library/book_list.html", {"books": books})
 
 
-# BORROWER LIST
+# Borrower List
 def borrower_list(request):
     borrowers = Borrower.objects.all()
     return render(request, "library/borrower_list.html", {"borrowers": borrowers})
 
 
 
-# Old CHECKOUT FUNCTION (kept for reference, now disabled)
+# Old Checkout function (disabled)
 
 """
 def checkout_book(request, book_id, borrower_id):
@@ -38,7 +38,7 @@ def checkout_book(request, book_id, borrower_id):
 # ---------------------------------------------------------
 
 
-# STEP 1: SELECT BORROWER PAGE
+# Select Borrower page
 def select_borrower(request, book_id):
     book = get_object_or_404(Book, id=book_id)
     borrowers = Borrower.objects.all()
@@ -49,7 +49,7 @@ def select_borrower(request, book_id):
     })
 
 
-# STEP 2: CONFIRM CHECKOUT (POST ONLY)
+# STEP 2: confirm checkout 
 def checkout_book(request, book_id):
     if request.method == "POST":
         borrower_id = request.POST.get("borrower_id")
@@ -69,7 +69,7 @@ def checkout_book(request, book_id):
     return redirect("select_borrower", book_id=book_id)
 
 
-# RETURN BOOK
+# Return Book
 def return_book(request, book_id):
     book = get_object_or_404(Book, id=book_id)
     loan = Loan.objects.filter(book=book, return_date__isnull=True).first()
