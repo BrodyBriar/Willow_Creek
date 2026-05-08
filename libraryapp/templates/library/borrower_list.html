@@ -1,8 +1,41 @@
 <h1>Borrowers</h1>
 
+<form method="GET" action="{% url 'borrower_list' %}">
+    <input type="text" name="q" placeholder="Search borrowers..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li style="color: red;">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<p>
+    <a href="{% url 'add_borrower' %}">Add New Borrower</a>
+</p>
+
 <ul>
     {% for borrower in borrowers %}
-        <li>{{ borrower.first_name }} {{ borrower.last_name }} — {{ borrower.email }}</li>
+        <li>
+            {{ borrower.first_name }} {{ borrower.last_name }} — {{ borrower.email }}
+
+            <a href="{% url 'edit_borrower' borrower.id %}" style="margin-left: 10px;">
+                Edit
+            </a>
+
+             <!-- Delete Borrower -->
+            <form action="{% url 'delete_borrower' borrower.id %}" method="POST" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" style="color: red; background: none; border: none; cursor: pointer;">
+        Delete
+    </button>
+</form>
+
+
+        </li>
     {% endfor %}
 </ul>
 

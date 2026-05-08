@@ -12,5 +12,26 @@ urlpatterns = [
     #Confirm checkout
     path("checkout/confirm/<int:book_id>/", views.checkout_book, name="checkout_book"),
 
+    # Return books
     path("return/<int:book_id>/", views.return_book, name="return_book"),
+
+    #Add and Delete Books
+    path("books/add/", views.add_book, name="add_book"),
+
+    path("books/delete/<int:book_id>/", views.delete_book, name="delete_book"),
+
+    #Edit books
+    path("books/edit/<int:book_id>/", views.edit_book, name="edit_book"),
+
+    #Add, Edit and Delete borrowers
+    path("borrowers/add/", views.add_borrower, name="add_borrower"),
+
+    path("borrowers/edit/<int:borrower_id>/", views.edit_borrower, name="edit_borrower"),
+
+    path("borrowers/delete/<int:borrower_id>/", views.delete_borrower, name="delete_borrower"),
+
+    # Redundant pathway
+    # path("borrowed-books/", views.borrowed_books, name="borrowed_books"),
+    #
+
 ]

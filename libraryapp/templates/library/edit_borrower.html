@@ -1,0 +1,14 @@
+{% extends "library/base.html" %}
+{% block content %}
+
+<h1>Edit Borrower: {{ borrower.first_name }} {{ borrower.last_name }}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Save Changes</button>
+    <a href="{% url 'borrower_list' %}">Cancel</a>
+</form>
+
+{% endblock %}

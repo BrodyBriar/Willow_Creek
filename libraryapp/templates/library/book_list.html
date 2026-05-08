@@ -1,19 +1,52 @@
 <h1>Books</h1>
 
+<form method="GET" action="{% url 'book_list' %}">
+    <input type="text" name="q" placeholder="Search books..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<!-- Add Book Button -->
+<p>
+    <a href="{% url 'add_book' %}">Add New Book</a>
+</p>
+
 <ul>
     {% for book in books %}
         <li>
-            {{ book.title }} — {{ book.author }}
+            <strong>{{ book.title }}</strong> — {{ book.author }}
 
             {% if book.is_borrowed %}
-                <strong>(Borrowed)</strong>
-                <a href="{% url 'return_book' book.id %}">Return</a>
-            {% else %}
-                <strong>(Available)</strong>
+                <!-- Show borrower name -->
+                {% with loan=book.loan_set.all|dictsortreversed:"id"|first %}
+                    {% if loan and not loan.return_date %}
+                        — Borrowed by {{ loan.borrower.first_name }} {{ loan.borrower.last_name }}
+                    {% endif %}
+                {% endwith %}
 
-                <!-- NEW: Go to borrower selection page -->
-                <a href="{% url 'select_borrower' book.id %}">Checkout</a>
+                <!-- Return button -->
+                <a href="{% url 'return_book' book.id %}" style="margin-left: 10px;">
+                    Return
+                </a>
+
+            {% else %}
+                <!-- Style change to match borrowed_books style (borrowed_books since deleted after becoming redundant) -->
+                — <span style="color: green;">Available</span>
+
+                <!-- Checkout button -->
+                <a href="{% url 'select_borrower' book.id %}" style="margin-left: 10px;">
+                    Checkout
+                </a>
             {% endif %}
+
+            <!-- Edit Book -->
+            <a href="{% url 'edit_book' book.id %}" style="margin-left: 10px;">
+                Edit
+            </a>
+
+            <!-- Delete Book -->
+            <a href="{% url 'delete_book' book.id %}" style="color: red; margin-left: 10px;">
+                Delete
+            </a>
         </li>
     {% endfor %}
 </ul>

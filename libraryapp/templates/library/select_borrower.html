@@ -1,20 +1,16 @@
-<!Attempt 1 at borrowing improvements!>
+<!Attempt 1 at borrowing improvements
 
 <h1>Checkout: {{ book.title }}</h1>
 
-<form method="POST" action="{% url 'checkout_book' book.id %}">
+<form method="POST" action="{% url 'checkout_book' book.id %}?next={{ request.GET.next }}">
     {% csrf_token %}
-
-    <label>Select Borrower:</label>
     <select name="borrower_id">
         {% for borrower in borrowers %}
-            <option value="{{ borrower.id }}">
-                {{ borrower.first_name }} {{ borrower.last_name }}
-            </option>
+            <option value="{{ borrower.id }}">{{ borrower.first_name }} {{ borrower.last_name }}</option>
         {% endfor %}
     </select>
-
     <button type="submit">Confirm Checkout</button>
 </form>
+
 
 <a href="{% url 'book_list' %}">Cancel</a>

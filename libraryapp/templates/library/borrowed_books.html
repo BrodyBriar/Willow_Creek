@@ -1,0 +1,35 @@
+
+<!--Now unused file but kept for archival purposes-->
+
+<h1>Borrowed Books Report</h1>
+
+<ul>
+    {% for book, borrower in book_status %}
+        <li>
+            <strong>{{ book.title }}</strong> —
+
+            {% if borrower %}
+                Borrowed by {{ borrower.first_name }} {{ borrower.last_name }}
+
+                <!-- Return button -->
+                <a href="{% url 'return_book' book.id %}?next=borrowed_books"
+                   style="margin-left: 10px;">
+                    Return
+                </a>
+
+            {% else %}
+                <span style="color: green;">Available</span>
+
+                <!-- Checkout button -->
+                <a href="{% url 'select_borrower' book.id %}?next=borrowed_books"
+                   style="margin-left: 10px;">
+                    Checkout
+                </a>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'home' %}">Back to Home</a>
+
+
